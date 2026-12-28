@@ -1,3 +1,33 @@
+// ---- Language switch ----
+// Arabic is the text in index.html; English is in each element's data-en attribute.
+let currentLang = "ar";
+
+function setLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+        if (el.dataset.ar === undefined) el.dataset.ar = el.textContent;
+        el.textContent = lang === "ar" ? el.dataset.ar : el.dataset.en;
+    });
+
+    const button = document.getElementById("lang-switch");
+    button.textContent = lang === "ar" ? "English" : "العربية";
+    button.lang = lang === "ar" ? "en" : "ar";
+    button.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
+}
+
+document.getElementById("lang-switch").addEventListener("click", () => {
+    const next = currentLang === "ar" ? "en" : "ar";
+    setLanguage(next);
+    try { localStorage.setItem("lang", next); } catch (e) { /* storage blocked */ }
+});
+
+try {
+    if (localStorage.getItem("lang") === "en") setLanguage("en");
+} catch (e) { /* storage blocked */ }
+
 document.addEventListener("DOMContentLoaded", () => {
     loadPublications();
 });
@@ -77,14 +107,18 @@ function renderEmptyState(container, isError = false) {
     const message = isError 
         ? "عذراً، حدث خطأ أثناء تحميل المنشورات العلمية." 
         : "لا توجد منشورات علمية حالياً. سيتم إضافتها قريباً.";
+    const messageEn = isError
+        ? "Sorry, the publications could not be loaded."
+        : "No publications yet. They will be added soon.";
     const icon = isError ? "fa-exclamation-triangle" : "fa-folder-open";
     
     container.innerHTML = `
         <div class="empty-state">
             <i class="fas ${icon}"></i>
-            <p>${message}</p>
+            <p data-en="${messageEn}">${message}</p>
         </div>
     `;
+    setLanguage(currentLang);
 }
 
 function setupScrollReveal() {

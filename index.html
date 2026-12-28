@@ -29,6 +29,8 @@
     <div class="bg-image"></div>
 
     <div class="container">
+        <button type="button" class="chip lang-switch" id="lang-switch" lang="en" aria-label="Switch to English">English</button>
+
         <!-- Logo Section -->
         <header class="header">
             <div class="logo-wrapper">
@@ -71,31 +73,170 @@
             </div>
             
             <h1 class="name">Abbas J.K. Dherish</h1>
+            <p class="tagline" data-en="Teaching assistant at the College of Pharmacy, Al-Ayen Iraqi University, and developer of mgDar">معيد في كلية الصيدلة، جامعة العين العراقية، ومطوّر تطبيق مگدار</p>
             
             <!-- Social Links Chips -->
             <div class="social-chips">
                 <a href="javascript:void(0)" class="chip telegram-chip" id="social-telegram">
                     <i class="fab fa-telegram-plane"></i>
-                    <span>تيليجرام</span>
+                    <span data-en="Telegram">تيليجرام</span>
                 </a>
                 <a href="javascript:void(0)" class="chip whatsapp-chip" id="social-whatsapp">
                     <i class="fab fa-whatsapp"></i>
-                    <span>واتساب</span>
+                    <span data-en="WhatsApp">واتساب</span>
                 </a>
                 <a href="javascript:void(0)" class="chip email-chip" id="social-email">
                     <i class="far fa-envelope"></i>
-                    <span>البريد الإلكتروني</span>
+                    <span data-en="Email">البريد الإلكتروني</span>
                 </a>
                 <a href="mgDar/mgDar.apk" download class="chip mgdar-chip" id="social-mgdar">
                     <img src="mgdar_icon.png" alt="مگدار" style="width: 1.25em; height: 1.25em; object-fit: contain; border-radius: 20%;">
-                    <span>مگدار</span>
+                    <span data-en="mgDar">مگدار</span>
                 </a>
             </div>
         </header>
 
+        <!-- Journey: a roadmap that runs from the oldest entry down to now.
+             Text inside each tag is Arabic; its data-en attribute holds the English. -->
+        <section class="content-section">
+            <h2 class="section-title" data-en="My journey">مسيرتي</h2>
+            <ol class="roadmap">
+                <li class="stop">
+                    <p class="stop-date" data-en="2016 – 2021">2016 – 2021</p>
+                    <div class="stop-card glass">
+                        <h3 data-en="Distinguished Students High School">ثانوية المتميزين</h3>
+                        <p class="stop-place" data-en="Secondary education">الدراسة الثانوية</p>
+                    </div>
+                </li>
+                <li class="stop">
+                    <p class="stop-date" data-en="2021 – 2026">2021 – 2026</p>
+                    <div class="stop-card glass">
+                        <h3 data-en="BSc in Pharmacy">بكالوريوس صيدلة</h3>
+                        <p class="stop-place" data-en="Al-Ayen Iraqi University, Dhi Qar">جامعة العين العراقية، ذي قار</p>
+                        <ul>
+                            <li data-en="Graduation project on amorphous solid dispersions for better drug solubility">مشروع التخرج عن المشتتات الصلبة غير المتبلورة لتحسين ذوبانية الأدوية</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="stop">
+                    <p class="stop-date" data-en="2022">2022</p>
+                    <div class="stop-card glass">
+                        <h3 data-en="Conference and workshop">مؤتمر وورشة عمل</h3>
+                        <p class="stop-place" data-en="External training">تدريب خارجي</p>
+                        <ul>
+                            <li data-en="Workshop with the Iraqi Pharmacy Academy (IPA), London, UK">ورشة عمل مع أكاديمية الصيدلة العراقية (IPA)، لندن</li>
+                            <li data-en="Frederick Sanger Institute (FSI) conference on pharmaceutical development">مؤتمر معهد فريدريك سانجر (FSI) حول التطوير الصيدلاني</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="stop">
+                    <p class="stop-date" data-en="Sep 2022 – Oct 2025">أيلول 2022 – تشرين الأول 2025</p>
+                    <div class="stop-card glass">
+                        <h3 data-en="Student volunteering">عمل تطوعي طلابي</h3>
+                        <p class="stop-place" data-en="Across several student platforms">عبر عدة منصات طلابية</p>
+                        <ul>
+                            <li data-en="Supported 175 students on my own platform and 3,800+ on a collaborator’s">دعم 175 طالباً على منصتي، وأكثر من 3800 طالب على منصة مشتركة</li>
+                            <li data-en="Trained students and led volunteer teams">تدريب الطلبة وقيادة فرق المتطوعين</li>
+                            <li data-en="Organized workshops, conferences and meetings">تنظيم ورش العمل والمؤتمرات والاجتماعات</li>
+                            <li data-en="Introduced ClickUp, Notion and OneDrive for managing tasks">إدخال أدوات إدارة المهام مثل ClickUp، Notion، OneDrive</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="stop">
+                    <p class="stop-date" data-en="Aug 2025 – now">آب 2025 – الآن</p>
+                    <div class="stop-card glass">
+                        <h3 data-en="Freelance developer of mgDar">مطوّر مستقل لتطبيق مگدار</h3>
+                        <p class="stop-place" data-en="Pharmaceutical Android app">تطبيق أندرويد صيدلاني</p>
+                        <ul>
+                            <li data-en="Building a clinical pharmacology app that supports students’ academic performance">تطوير تطبيق لعلم الأدوية السريري يدعم الأداء الدراسي للطلبة</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="stop">
+                    <p class="stop-date" data-en="Oct 2026 – now">تشرين الأول 2026 – الآن</p>
+                    <div class="stop-card glass">
+                        <h3 data-en="Teaching assistant">معيد</h3>
+                        <p class="stop-place" data-en="College of Pharmacy, Al-Ayen Iraqi University">كلية الصيدلة، جامعة العين العراقية</p>
+                        <ul>
+                            <li data-en="Assist in 12 weekly biopharmaceutics lab sessions for fourth-year students">المساعدة في 12 جلسة عملية أسبوعياً لمختبر الصيدلة الحياتية، المرحلة الرابعة</li>
+                            <li data-en="Prepare timetables and teaching loads for about 2,000 students across 8 halls and 14 labs">إعداد الجداول والأعباء التدريسية لنحو 2000 طالب في 8 قاعات و14 مختبراً</li>
+                            <li data-en="Analyzed capacity and prepared a timetable for the college’s new building">تحليل السعة وإعداد جدول لمبنى الكلية الجديد</li>
+                            <li data-en="Informally lead about 15 teaching assistants">تنسيق عمل نحو 15 معيداً بشكل غير رسمي</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+            <p class="roadmap-end" data-en="Now">الآن</p>
+        </section>
+
+        <!-- Projects -->
+        <section class="content-section">
+            <h2 class="section-title" data-en="My projects">مشاريعي</h2>
+            <article class="project-main glass">
+                <header>
+                    <img src="mgdar_icon.png" alt="" width="72" height="72">
+                    <div>
+                        <h3 data-en="mgDar">مگدار</h3>
+                        <p data-en="An Android app for clinical pharmacology, dosage calculation and study, made to support students.">تطبيق أندرويد لعلم الأدوية السريري وحساب الجرعات والدراسة، موجّه لدعم الطلبة.</p>
+                    </div>
+                </header>
+                <dl class="feature-grid">
+                    <div><dt data-en="Dosage calculation">حساب الجرعات</dt><dd data-en="Doses by weight and age in years or months, with weight estimates for children when it is unknown, plus intervals and limits.">جرعات حسب الوزن والعمر بالسنوات والأشهر، مع تقدير وزن الطفل عند عدم معرفته، وعرض الفواصل والحدود.</dd></div>
+                    <div><dt data-en="Prescription scan and voice input">مسح الوصفات والإدخال الصوتي</dt><dd data-en="Reads prescriptions and medicine boxes by camera, turns speech into text, and processes several drugs at once.">قراءة الوصفات وعلب الأدوية بالكاميرا، وتحويل الكلام إلى نص، ومعالجة عدة أدوية دفعة واحدة.</dd></div>
+                    <div><dt data-en="Drug interactions">التداخلات الدوائية</dt><dd data-en="Checks several drugs together, grades how severe each interaction is, and maps CYP450 pathways.">فحص عدة أدوية معاً، وتصنيف شدة التداخل، وتوضيح مسارات CYP450.</dd></div>
+                    <div><dt data-en="Drug monographs">ملفات الأدوية</dt><dd data-en="Indications, mechanism of action, pharmacokinetics, FDA approval status and black box warnings.">الاستعمالات وآلية العمل والحركية الدوائية وحالة موافقة FDA وتحذيرات الصندوق الأسود.</dd></div>
+                    <div><dt data-en="Study workspace">مساحة الدراسة</dt><dd data-en="Linked notes, chemical sketching, 2D structures and a textbook library.">ملاحظات مترابطة ورسم كيميائي وتراكيب ثنائية الأبعاد ومكتبة كتب.</dd></div>
+                    <div><dt data-en="Works offline">يعمل دون إنترنت</dt><dd data-en="The drug database and search are available without a connection.">قاعدة بيانات الأدوية والبحث متاحان دون اتصال.</dd></div>
+                </dl>
+            </article>
+
+            <h3 class="sub-title" data-en="Tools I built for the college">أدوات بنيتها للكلية</h3>
+            <div class="project-grid">
+                <article class="project glass">
+                    <h4 data-en="Tablator">Tablator</h4>
+                    <p data-en="Generates timetables without lecturer, hall or lab clashes, and comes with a web dashboard.">نظام يولّد الجداول الدراسية ويمنع تعارض التدريسيين والقاعات والمختبرات، مع لوحة تحكم على الويب.</p>
+                    <p class="project-tech" data-en="Python, Google OR-Tools, Excel and PDF export">Python، Google OR-Tools، تصدير Excel، PDF</p>
+                </article>
+                <article class="project glass">
+                    <h4 data-en="Exam proctoring system">نظام توزيع المراقبين</h4>
+                    <p data-en="Assigns proctors to 10 halls over 12 final-exam days and balances numbers by hall size.">يوزّع المراقبين على 10 قاعات خلال 12 يوماً من الامتحانات النهائية، ويوازن الأعداد حسب حجم القاعة.</p>
+                    <p class="project-tech" data-en="Scheduling automation">أتمتة الجدولة</p>
+                </article>
+                <article class="project glass">
+                    <h4 data-en="Attendance systems">أنظمة الحضور</h4>
+                    <p data-en="A Telegram attendance bot and a barcode system, plus scripts that keep attendance sheets up to date.">بوت حضور على تيليجرام ونظام باركود، مع برامج تحدّث كشوفات الحضور.</p>
+                    <p class="project-tech" data-en="Telegram bot, barcodes, Google Drive">بوت تيليجرام، باركود، Google Drive</p>
+                </article>
+                <article class="project glass">
+                    <h4 data-en="Name-auditing tool">أداة تدقيق الأسماء</h4>
+                    <p data-en="Matches and corrects Arabic names across different college lists.">تطابق الأسماء العربية وتصحّحها بين قوائم الكلية المختلفة.</p>
+                    <p class="project-tech" data-en="Arabic text matching">معالجة النصوص العربية</p>
+                </article>
+            </div>
+
+            <h3 class="sub-title" data-en="Graduation research">بحث التخرج</h3>
+            <article class="project glass">
+                <h4 data-en="Characterization of Amorphous Solid Dispersions for Enhancing the Solubility of a Poorly Water-Soluble Drug">توصيف المشتتات الصلبة غير المتبلورة لتحسين ذوبانية دواء ضعيف الذوبان في الماء</h4>
+                <p data-en="The study aimed to improve the solubility of poorly water-soluble hyperlipidemia medications using the solid dispersion technique.">هدفت الدراسة إلى تحسين ذوبانية أدوية فرط شحميات الدم ضعيفة الذوبان في الماء باستخدام تقنية التشتت الصلب.</p>
+            </article>
+        </section>
+
+        <!-- Skills -->
+        <section class="content-section">
+            <h2 class="section-title" data-en="Skills and details">مهارات ومعلومات</h2>
+            <dl class="skills glass">
+                <div><dt data-en="Research and analysis">البحث والتحليل</dt><dd data-en="GraphPad Prism, COMET IV, MEGA7, ImageJ, Mendeley">GraphPad Prism، COMET IV، MEGA7، ImageJ، Mendeley</dd></div>
+                <div><dt data-en="Office work">العمل المكتبي</dt><dd data-en="Advanced Word, Excel, Outlook and PowerPoint, typing at 70 words per minute">Word، Excel، Outlook، PowerPoint بمستوى متقدم، وسرعة كتابة 70 كلمة في الدقيقة</dd></div>
+                <div><dt data-en="Task management">إدارة المهام</dt><dd data-en="ClickUp, Notion, OneDrive">ClickUp، Notion، OneDrive</dd></div>
+                <div><dt data-en="Design">التصميم</dt><dd data-en="Canva, Photoshop and Illustrator at amateur level">Canva، Photoshop، Illustrator بمستوى هاوٍ</dd></div>
+                <div><dt data-en="Languages">اللغات</dt><dd data-en="Arabic (native), English (full professional proficiency)">العربية (اللغة الأم)، الإنجليزية (إجادة مهنية كاملة)</dd></div>
+                <div><dt data-en="Nationality">الجنسية</dt><dd data-en="Iraqi">عراقي</dd></div>
+            </dl>
+        </section>
+
         <!-- Main Publications Section -->
         <main class="publications-section">
-            <h2 class="section-title">منشوراتي</h2>
+            <h2 class="section-title" data-en="My publications">منشوراتي</h2>
             
             <!-- Publications Dynamic Container -->
             <div class="publications-list" id="pubs-list">
@@ -107,7 +248,7 @@
         </main>
         <!-- Platform Section -->
         <section class="publications-section" style="margin-top: 40px;">
-            <h2 class="section-title">منصتي</h2>
+            <h2 class="section-title" data-en="My platform">منصتي</h2>
             <div style="display: flex; justify-content: center; align-items: center; width: 100%; gap: 12px; flex-wrap: wrap;">
                 <a href="https://t.me/PhThespian" target="_blank" class="chip telegram-chip" style="font-size: 1rem; padding: 12px 24px;">
                     <i class="fab fa-telegram-plane"></i>
@@ -134,7 +275,7 @@
             </div>
             <div class="modal-footer">
                 <a id="pdf-download-btn" href="" download class="download-btn">
-                    <i class="fas fa-download"></i> تحميل
+                    <i class="fas fa-download"></i> <span data-en="Download">تحميل</span>
                 </a>
             </div>
         </div>
@@ -144,7 +285,8 @@
     </script>
     <script>
         // Handle current year in footer
-        document.getElementById('current-year').textContent = new Date().getFullYear();
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
 
         // Safe fallback toggle for logo image vs svg
         function handleLogoError() {
