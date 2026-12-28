@@ -611,24 +611,36 @@ button:focus-visible {
 /* ---------- Journey roadmap ---------- */
 .roadmap {
     --gap: 40px;
+    --line: #f1f5f9;
+    /* Physical sides, for transform-origin, which has no logical values */
+    --start: left;
+    --end: right;
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
     list-style: none;
     padding: 36px 0 32px;
 }
-/* The spine */
-.roadmap::before {
+/* The spine: a faint track, and a white line that fills it as you scroll */
+.roadmap::before,
+.roadmap::after {
     content: "";
     position: absolute;
     inset-block: 0;
     inset-inline-start: calc(50% - 1.5px);
     width: 3px;
     border-radius: 3px;
-    background: linear-gradient(#aebfa6, #cfdc58 22%, #8fcf6a 42%, #52c79a 62%, #3fb3b5 82%, #4aa3dc);
+    background: rgba(255, 255, 255, 0.16);
+}
+.roadmap::after {
+    background: var(--line);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+    transform: scaleY(var(--progress, 1));
+    transform-origin: top;
 }
 .stop {
     position: relative;
+    z-index: 1;
     /* Each stop spans two rows and starts one row after the last,
        so the two sides interleave. */
     grid-row-end: span 2;
@@ -642,19 +654,19 @@ button:focus-visible {
     grid-column: 2;
     padding-inline-start: var(--gap);
 }
-.stop:nth-child(1) { --c: #aebfa6; grid-row-start: 1; }
-.stop:nth-child(2) { --c: #cfdc58; grid-row-start: 2; }
-.stop:nth-child(3) { --c: #8fcf6a; grid-row-start: 3; }
-.stop:nth-child(4) { --c: #52c79a; grid-row-start: 4; }
-.stop:nth-child(5) { --c: #3fb3b5; grid-row-start: 5; }
-.stop:nth-child(6) { --c: #4aa3dc; grid-row-start: 6; }
+.stop:nth-child(1) { grid-row-start: 1; }
+.stop:nth-child(2) { grid-row-start: 2; }
+.stop:nth-child(3) { grid-row-start: 3; }
+.stop:nth-child(4) { grid-row-start: 4; }
+.stop:nth-child(5) { grid-row-start: 5; }
+.stop:nth-child(6) { grid-row-start: 6; }
 
 /* Date sitting on its branch line */
 .stop-date {
     position: relative;
     margin-bottom: 14px;
     padding-bottom: 6px;
-    color: var(--c);
+    color: var(--line);
     font-size: 1.25rem;
     font-weight: 800;
     line-height: 1.4;
@@ -666,7 +678,7 @@ button:focus-visible {
     bottom: 0;
     height: 3px;
     border-radius: 3px;
-    background: var(--c);
+    background: var(--line);
 }
 .stop:nth-child(odd) .stop-date::before { inset-inline: 0 calc(var(--gap) * -1); }
 .stop:nth-child(even) .stop-date::before { inset-inline: calc(var(--gap) * -1) 0; }
@@ -679,11 +691,32 @@ button:focus-visible {
     width: 15px;
     height: 15px;
     border-radius: 50%;
-    border: 3px solid var(--c);
+    border: 3px solid var(--line);
     background: #10161a;
 }
 .stop:nth-child(odd) .stop-date::after { inset-inline-end: calc(var(--gap) * -1 - 7.5px); }
 .stop:nth-child(even) .stop-date::after { inset-inline-start: calc(var(--gap) * -1 - 7.5px); }
+
+/* Scroll animation: script.js adds .animate, then .on as the line arrives */
+html[dir="rtl"] .roadmap {
+    --start: right;
+    --end: left;
+}
+.stop:nth-child(odd) .stop-date::before { transform-origin: var(--end); }
+.stop:nth-child(even) .stop-date::before { transform-origin: var(--start); }
+.animate .stop-date { transition: color 0.4s; }
+.animate .stop-date::before { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.animate .stop-date::after { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.animate .stop-card {
+    transition: opacity 0.5s 0.12s, transform 0.6s 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate .stop:not(.on) .stop-date { color: rgba(241, 245, 249, 0.35); }
+.animate .stop:not(.on) .stop-date::before { transform: scaleX(0); }
+.animate .stop:not(.on) .stop-date::after { transform: scale(0); }
+.animate .stop:not(.on) .stop-card {
+    opacity: 0;
+    transform: translateY(22px);
+}
 
 .stop-card {
     padding: 18px 20px;
@@ -707,10 +740,10 @@ button:focus-visible {
     margin-top: 4px;
 }
 .stop-card li::marker {
-    color: var(--c);
+    color: var(--line);
 }
 .roadmap-end {
-    color: #4aa3dc;
+    color: #f1f5f9;
     font-size: 1.5rem;
     font-weight: 800;
     line-height: 1.3;
@@ -798,14 +831,18 @@ button:focus-visible {
         display: block;
         padding-top: 20px;
     }
-    .roadmap::before {
-        inset-inline-start: 6px;
+    /* Same width and edge as the bar beside the section title */
+    .roadmap::before,
+    .roadmap::after {
+        inset-inline-start: 0;
+        width: 4px;
     }
     .stop:nth-child(n) {
-        padding-inline: calc(var(--gap) + 7.5px) 0;
+        padding-inline: calc(var(--gap) + 2px) 0;
     }
     .stop:nth-child(n) .stop-date::before {
         inset-inline: calc(var(--gap) * -1) 0;
+        transform-origin: var(--start);
     }
     .stop:nth-child(n) .stop-date::after {
         inset-inline: calc(var(--gap) * -1 - 7.5px) auto;

@@ -30,7 +30,41 @@ try {
 
 document.addEventListener("DOMContentLoaded", () => {
     loadPublications();
+    setupRoadmap();
 });
+
+// Draws the roadmap line down to a point 70% of the way down the screen,
+// and reveals each stop when the line reaches its dot.
+function setupRoadmap() {
+    const roadmap = document.querySelector(".roadmap");
+    if (!roadmap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const stops = Array.from(roadmap.querySelectorAll(".stop"));
+    let queued = false;
+
+    function draw() {
+        queued = false;
+        const tip = window.innerHeight * 0.7;
+        const box = roadmap.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (tip - box.top) / box.height));
+        roadmap.style.setProperty("--progress", progress);
+        stops.forEach(stop => {
+            const dotY = stop.querySelector(".stop-date").getBoundingClientRect().bottom;
+            stop.classList.toggle("on", dotY <= tip);
+        });
+    }
+    function queue() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(draw);
+    }
+
+    roadmap.classList.add("animate");
+    draw();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    document.getElementById("lang-switch").addEventListener("click", queue);
+}
 
 async function loadPublications() {
     const listContainer = document.getElementById("pubs-list");
