@@ -1,14 +1,15 @@
 // ---- Language switch ----
-// Arabic is the text in index.html; English is in each element's data-en attribute.
-let currentLang = "ar";
+// English is the text in index.html; Arabic is in each element's data-ar attribute.
+// The page opens in English until the visitor picks Arabic.
+let currentLang = "en";
 
 function setLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-    document.querySelectorAll("[data-en]").forEach(el => {
-        if (el.dataset.ar === undefined) el.dataset.ar = el.textContent;
+    document.querySelectorAll("[data-ar]").forEach(el => {
+        if (el.dataset.en === undefined) el.dataset.en = el.textContent;
         el.textContent = lang === "ar" ? el.dataset.ar : el.dataset.en;
     });
 
@@ -21,11 +22,11 @@ function setLanguage(lang) {
 document.getElementById("lang-switch").addEventListener("click", () => {
     const next = currentLang === "ar" ? "en" : "ar";
     setLanguage(next);
-    try { localStorage.setItem("lang", next); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem("language", next); } catch (e) { /* storage blocked */ }
 });
 
 try {
-    if (localStorage.getItem("lang") === "en") setLanguage("en");
+    if (localStorage.getItem("language") === "ar") setLanguage("ar");
 } catch (e) { /* storage blocked */ }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -149,7 +150,7 @@ function renderEmptyState(container, isError = false) {
     container.innerHTML = `
         <div class="empty-state">
             <i class="fas ${icon}"></i>
-            <p data-en="${messageEn}">${message}</p>
+            <p data-ar="${message}">${messageEn}</p>
         </div>
     `;
     setLanguage(currentLang);
