@@ -774,6 +774,24 @@ html[dir="rtl"] .roadmap {
     color: var(--text-secondary);
     line-height: 1.7;
 }
+.project-main + .project-main {
+    margin-top: 16px;
+}
+.feature-list {
+    columns: 2;
+    column-gap: 40px;
+    padding-inline-start: 18px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+.feature-list li {
+    break-inside: avoid;
+    margin-bottom: 10px;
+}
+.feature-list li::marker {
+    color: #7fd8c8;
+}
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
@@ -852,6 +870,21 @@ html[dir="rtl"] .roadmap {
     }
     .project-main {
         padding: 22px 18px;
+    }
+    .feature-list {
+        columns: 1;
+    }
+    .project-main header {
+        align-items: flex-start;
+    }
+    .project-main header img {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+    }
+    .project-main h3 {
+        font-size: 1.25rem;
+        line-height: 1.5;
     }
     .skills > div {
         grid-template-columns: 1fr;
