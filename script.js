@@ -32,7 +32,30 @@ try {
 document.addEventListener("DOMContentLoaded", () => {
     loadPublications();
     setupRoadmap();
+    pointMgdarToNewest();
 });
+
+// Points the mgDar button at the release with the highest version number
+// (tags like v26977000). Other tags, such as AbsuiteV2, are ignored.
+// If this fails, the button keeps the "latest release" link from index.html.
+async function pointMgdarToNewest() {
+    try {
+        const response = await fetch("https://api.github.com/repos/AbbasTrysToCode/mgDAr/releases?per_page=100");
+        if (!response.ok) return;
+
+        let newest = null;
+        for (const release of await response.json()) {
+            const match = /^v(\d+)$/.exec(release.tag_name);
+            const apk = release.assets.find(asset => asset.name === "mgDar.apk");
+            if (!match || !apk || release.prerelease) continue;
+            const number = Number(match[1]);
+            if (!newest || number > newest.number) newest = { number, url: apk.browser_download_url };
+        }
+        if (newest) document.getElementById("social-mgdar").href = newest.url;
+    } catch (error) {
+        console.warn("Could not check mgDar releases:", error);
+    }
+}
 
 // Draws the roadmap line down to a point 70% of the way down the screen,
 // and reveals each stop when the line reaches its dot.
